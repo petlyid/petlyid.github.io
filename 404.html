@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Petly ID</title>
+<script>
+  // The address printed on every tag. Change ONLY this line if the app moves.
+  var APP = "https://petlyid.se";
+
+  // GitHub Pages shows this page for every path that has no file, e.g. /t/K7MZ3QPA.
+  // Forward tag addresses to the app, keeping the code. Anything else goes to the start page.
+  var m = location.pathname.match(/^\/t\/([A-Za-z0-9]{8})\/?$/);
+  var target = m ? APP + "/t/" + m[1].toUpperCase() : APP + "/";
+  location.replace(target);
+</script>
+<style>
+  body { font-family: system-ui, sans-serif; text-align: center; padding: 3rem 1rem; color: #333; }
+  a { color: #2a6; }
+</style>
+</head>
+<body>
+  <p>Öppnar Petly ID…</p>
+  <p><a id="go" href="https://petlyid.se/">Tryck här om inget händer</a></p>
+  <script>document.getElementById("go").href = target;</script>
+</body>
+</html>
