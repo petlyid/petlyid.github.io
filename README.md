@@ -4,9 +4,9 @@ The permanent address printed in every Petly ID QR tag: `https://petlyid.github.
 
 While the app runs, this site only forwards visitors to it:
 
-- `/t/CODE` → `https://petlyid.se/t/CODE` (done by `404.html`, which GitHub Pages
+- `/t/CODE` → `https://petlyid.onrender.com/t/CODE` (switch to petlyid.se once that domain is verified) (done by `404.html`, which GitHub Pages
   shows for every path without a file)
-- `/` → `https://petlyid.se/`
+- `/` → `https://petlyid.onrender.com/`
 
 If the app moves to a new domain, change the `APP` line in `404.html` and the two
 links in `index.html`. The printed tags never change.
