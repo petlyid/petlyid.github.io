@@ -1,0 +1,483 @@
+/* Petly ID graphic profile.
+   Calm and clear, a little like a bank app: a white page with light grey cards,
+   big titles and plenty of space. Pink for the main action. Made for phones first.
+   Change colours, font and corners here, in the variables, and every page follows.
+   Contrast (WCAG AA, checked): text on --bg/--surface 16:1, --muted 6.3:1,
+   --ink on --pink 9.5:1, --pink-ink on --pink-soft 7.5:1, --danger on white 6.6:1,
+   field borders (--line-strong) 3.6:1. Never put white text on --pink. */
+
+@font-face { font-family: "Poppins"; font-weight: 400; font-style: normal; font-display: swap; src: url("fonts/poppins-400.woff2") format("woff2"); }
+@font-face { font-family: "Poppins"; font-weight: 500; font-style: normal; font-display: swap; src: url("fonts/poppins-500.woff2") format("woff2"); }
+@font-face { font-family: "Poppins"; font-weight: 600; font-style: normal; font-display: swap; src: url("fonts/poppins-600.woff2") format("woff2"); }
+@font-face { font-family: "Poppins"; font-weight: 700; font-style: normal; font-display: swap; src: url("fonts/poppins-700.woff2") format("woff2"); }
+
+:root {
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  --ink: #1f1f23;          /* main text */
+  --ink-soft: #3f3f46;     /* body text */
+  --muted: #5f5f68;        /* secondary text */
+  --bg: #ffffff;           /* page background: white */
+  --card: #f4f4f6;         /* grey cards (sections) on the white page */
+  --surface: #ffffff;      /* cards */
+  --line: #e4e4e7;         /* dividers, card borders */
+  --line-strong: #86868f;  /* form field borders */
+
+  --pink: #f7b2c8;         /* main buttons (dark text on it) */
+  --pink-hover: #f4a3bd;
+  --pink-soft: #fde4ec;    /* picture backgrounds, notices, chips */
+  --pink-ink: #8f1146;     /* text on --pink-soft */
+  --rose: #db5a87;         /* small icons, link underlines */
+  --plum: #3b2433;         /* dark pet tiles on My pets */
+  --plum-text: #e4d5dd;    /* secondary text on --plum */
+
+  --danger: #b42318;
+  --danger-soft: #fdecea;
+
+  --radius-sm: 12px;       /* fields, small boxes */
+  --radius: 18px;          /* white groups */
+  --radius-lg: 24px;       /* pictures */
+  --max-narrow: 520px;
+  --max-wide: 1040px;
+}
+
+* { box-sizing: border-box; }
+
+/* Anything marked hidden stays hidden, even if a class below says display: block. */
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-size: 1rem;
+  line-height: 1.55;
+  color: var(--ink);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+img { max-width: 100%; }
+
+a { color: var(--ink); text-decoration-color: var(--rose); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+a:hover { color: var(--pink-ink); }
+
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+/* Three clear levels: page title, section heading, label. */
+h1 { margin: 0 0 .4rem; font-size: 1.75rem; line-height: 1.2; font-weight: 600; letter-spacing: -0.015em; }
+h2 { margin: 0 0 1rem; font-size: 1.05rem; line-height: 1.35; font-weight: 600; }
+p { margin: 0 0 1rem; }
+.lead { color: var(--muted); }
+.muted { color: var(--muted); }
+.small { font-size: .875rem; }
+.eyebrow { margin: 0 0 .25rem; font-size: .8rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--pink-ink); }
+.code { font-family: ui-monospace, Menlo, Consolas, monospace; letter-spacing: .08em; }
+@media (min-width: 640px) {
+  h1 { font-size: 2rem; }
+}
+
+/* ---------- top bar ---------- */
+/* Frosted white bar that stays at the top, like iOS */
+.nav-wrap { position: sticky; top: 0; z-index: 20; border-bottom: 1px solid var(--line); }
+/* The blur sits on a layer behind the bar: a filter on the bar itself would trap the
+   fixed bottom bar (which lives inside it) at the top of the page. */
+.nav-wrap::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: rgba(255, 255, 255, .85); -webkit-backdrop-filter: saturate(180%) blur(16px); backdrop-filter: saturate(180%) blur(16px);
+}
+.nav {
+  display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1.25rem;
+  max-width: var(--max-wide); margin: 0 auto; padding: .9rem 2rem;
+}
+.nav a { text-decoration: none; font-weight: 500; }
+.nav .brand { font-family: "Poppins", var(--font); font-size: 1.15rem; font-weight: 700; letter-spacing: -0.01em; }
+.nav .nav-link { font-size: .95rem; }
+.spacer { flex: 1; }
+
+/* ---------- page containers ----------
+   A page is a column on the grey background. Its sections are white rounded groups. */
+.card { max-width: var(--max-narrow); margin: 0 auto; padding: 2rem 2rem 2.5rem; }
+.card.wide { max-width: var(--max-wide); }
+.card + .card { padding-top: 0; }
+/* Short pages (log in, add a pet, ...) start further down, so they don't hug the top. */
+/* Forms inside white groups (edit pet, profile): the groups already give room, so less margin outside */
+.card:has(.section input, .panel input) { padding-left: 1rem; padding-right: 1rem; }
+.card:has(.section input, .panel input) .page-head { padding: 0 .5rem; }
+.card.simple { max-width: 440px; padding: clamp(3rem, 12vh, 6rem) 2.5rem 3rem; }
+/* Short pages: centred title and closing line, lots of air (like a phone app's sign-in screen) */
+.card.simple .page-head { margin-bottom: 2.75rem; }
+.switch { margin-top: 1.75rem; }
+.card.simple button.block, .card.simple .button.block { margin-top: .75rem; }
+@media (min-width: 640px) {
+  .card { padding: 3rem 1.5rem; }
+  .card + .card { padding-top: 0; }
+}
+
+/* Title and one line about the page. */
+.page-head { margin-bottom: 2rem; }
+.page-head p { margin: 0; }
+
+/* A white rounded group with a heading. */
+.section, .panel { margin: 0 0 1.5rem; padding: 1.5rem 1.25rem; background: var(--card); border-radius: var(--radius); }
+/* Section headings inside the white groups: small, grey, capitals */
+.section > h2, .panel > h2, .bg-picker legend h2, .section > .panel-title, .contact > .panel-title {
+  font-size: .75rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted);
+}
+.section > .panel-title .icon, .contact > .panel-title .icon { display: none; }
+/* Tag page: the call and email buttons sit right on the page, no card around them */
+.contact { margin: 0 0 1.75rem; }
+.contact .button.block:last-child { margin-bottom: 0; }
+.form-actions { margin-top: 1.75rem; }
+.footnote { padding: 0; }
+.section > :last-child, .panel > :last-child { margin-bottom: 0; }
+.panel-title { display: flex; align-items: center; gap: .5rem; margin: 0 0 .75rem; font-size: 1.05rem; font-weight: 600; }
+.icon { width: 18px; height: 18px; flex: none; }
+
+/* ---------- the pet's picture: the photo, or the cartoon when there is none ---------- */
+.pet-picture {
+  display: grid; place-items: center; aspect-ratio: 1 / 1; overflow: hidden;
+  background: var(--pink-soft); border-radius: var(--radius-lg);
+}
+.pet-picture img { display: block; }
+/* The set backgrounds owners can choose (PictureBackground.java) */
+.bg-pink { background: var(--pink-soft); }
+.bg-rose { background: var(--pink); }
+.bg-plum { background: var(--plum); }
+.bg-grey { background: #ececee; }
+.pet-picture .pet-photo { width: 100%; height: 100%; object-fit: cover; }
+.pet-picture .character { width: 62%; height: auto; }
+
+/* Tag page: picture on top on phones, beside the text on wide screens. */
+.profile { position: relative; max-width: var(--max-narrow); margin: 0 auto; padding: 1.75rem 2rem 2.5rem; }
+/* Small round pen button in the top right corner, for the owner */
+.edit-pen {
+  position: absolute; top: 2.5rem; right: 2.75rem; z-index: 1;
+  display: flex; align-items: center; justify-content: center; width: 40px; height: 40px;
+  color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 999px;
+}
+.edit-pen:hover { color: var(--pink-ink); background: var(--pink-soft); }
+.edit-pen svg { width: 18px; height: 18px; }
+@media (min-width: 820px) { .edit-pen { top: 3rem; right: 1.5rem; } }
+.profile .pet-picture { margin-bottom: 1.75rem; }
+.profile .page-head { margin-bottom: 1.5rem; }
+@media (min-width: 640px) {
+  .profile { padding: 3rem 1.5rem; }
+}
+@media (min-width: 820px) {
+  .profile { display: grid; grid-template-columns: 300px 1fr; gap: 2.5rem; align-items: start; max-width: 880px; }
+  .profile .pet-picture { margin-bottom: 0; }
+}
+
+/* ---------- start page: a QR code in a pink circle ---------- */
+.intro { max-width: var(--max-narrow); margin: 0 auto; padding: clamp(3rem, 12vh, 7rem) 2.5rem 3rem; text-align: center; }
+.intro h1 { margin-bottom: .75rem; }
+.intro .lead { margin-bottom: 2.25rem; }
+/* Start page: a QR code of the site's own address, in the same pink circle as the paw it replaced.
+   Dark modules on a light circle with room around them (the quiet zone), so phones scan it. */
+.hero-qr {
+  display: grid; place-items: center; width: 132px; height: 132px; margin: 0 auto 2.5rem;
+  background: var(--pink-soft); border-radius: 50%;
+}
+.hero-qr svg { display: block; width: 52px; height: 52px; fill: var(--pink-ink); }
+/* round dots, a little smaller than a module so they don't touch */
+.hero-qr .qr-dots { fill: none; stroke: var(--pink-ink); stroke-width: .86; stroke-linecap: round; }
+
+/* ---------- forms ---------- */
+label { display: block; margin-bottom: 1.5rem; font-weight: 500; font-size: .9rem; }
+.section > label:last-child, .panel > label:last-child { margin-bottom: 0; }
+input, textarea, select {
+  display: block; width: 100%; margin-top: .35rem; padding: .7rem .9rem; min-height: 48px;
+  font: inherit; font-weight: 400; color: var(--ink);
+  background: var(--surface); border: 1px solid var(--line-strong); border-radius: var(--radius-sm);
+}
+textarea { min-height: 110px; resize: vertical; }
+/* Drop-downs draw their own arrow, inside the box with room to breathe,
+   so it looks the same in every browser (the built-in one sat on the edge in Safari) */
+select {
+  -webkit-appearance: none; appearance: none; cursor: pointer;
+  padding-right: 2.5rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%235f5f68' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right .9rem center; background-size: 12px 8px;
+}
+.hint { display: block; font-weight: 400; font-size: .85rem; color: var(--muted); }
+/* A label + input pair that isn't wrapped in one <label> (e.g. password with a show button) */
+.field { margin-bottom: 1.5rem; }
+.field label { margin-bottom: 0; }
+/* A checkbox with its text on one line, e.g. "Show on the tag page" under a contact field */
+.check { display: flex; align-items: center; gap: .5rem; margin-top: -.5rem; font-weight: 400; }
+.check input { width: auto; min-height: 0; margin: 0; }
+
+/* File inputs: a small grey button, not a main action. */
+input[type=file] { min-height: 0; padding: .25rem 0; border: 0; background: transparent; font-size: .875rem; color: var(--muted); }
+input[type=file]::file-selector-button {
+  margin-right: .75rem; padding: .45rem .9rem;
+  font: inherit; font-weight: 500; color: var(--ink);
+  background: var(--surface); border: 1px solid var(--line-strong); border-radius: 999px; cursor: pointer;
+}
+input[type=file]::file-selector-button:hover { background: var(--card); }
+
+/* Password input with the eye button inside its right edge */
+.password-field { position: relative; margin-top: .35rem; }
+.password-field input { margin-top: 0; padding-right: 3rem; }
+.password-toggle {
+  position: absolute; top: 50%; right: .35rem; transform: translateY(-50%);
+  display: flex; align-items: center; justify-content: center;
+  width: 2.5rem; height: 2.5rem; min-height: 0; padding: 0; margin: 0;
+  color: var(--muted); background: none; border: 0; border-radius: 999px;
+}
+.password-toggle:hover { color: var(--ink); background: var(--pink-soft); }
+.password-toggle:focus-visible { outline: 3px solid var(--ink); outline-offset: 1px; }
+.password-toggle .eye-closed,
+.password-toggle[aria-pressed="true"] .eye-open { display: none; }
+.password-toggle[aria-pressed="true"] .eye-closed { display: block; }
+
+.row { display: flex; gap: .5rem; flex-wrap: wrap; align-items: center; margin-bottom: 1rem; }
+.row input { width: 110px; margin: 0; }
+.inline { display: inline; }
+
+/* Users page: search by email and filter by role, side by side; stacked on a phone */
+.user-search { display: flex; gap: .5rem; flex-wrap: wrap; align-items: center; margin: 1rem 0 .5rem; }
+.user-search label { margin: 0; }
+.user-search input, .user-search select { margin: 0; }
+.user-search-q { flex: 1 1 16rem; }
+.user-search-role { flex: 0 0 auto; }
+.user-search-role select { width: auto; min-width: 9rem; }
+@media (max-width: 639px) {
+  .user-search-role { flex: 1 1 auto; }
+  .user-search-role select { width: 100%; }
+}
+h2.section-gap { margin-top: 2.5rem; }
+.back-link { display: inline-block; margin-bottom: .5rem; font-size: .9rem; color: var(--muted); text-decoration: none; }
+.back-link:hover { color: var(--ink); text-decoration: underline; }
+/* Read by screen readers, not shown */
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+.inline select { display: inline-block; width: auto; margin: 0; min-height: 40px; padding: .3rem 2.25rem .3rem .75rem; background-position: right .75rem center; }
+
+/* ---------- buttons ----------
+   Pink is for the one main action on a page. Everything else is white with a grey border. */
+button, .button {
+  display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+  min-height: 48px; padding: .55rem 1.25rem; margin: .25rem .25rem 0 0;
+  font: inherit; font-weight: 600; color: var(--ink); text-decoration: none;
+  background: var(--pink); border: 1px solid transparent; border-radius: 999px; cursor: pointer;
+}
+button:hover, .button:hover { background: var(--pink-hover); color: var(--ink); }
+.secondary { background: var(--surface); border-color: var(--line-strong); font-weight: 600; }
+.secondary:hover { background: var(--card); }
+.danger { background: var(--surface); border-color: var(--danger); color: var(--danger); }
+.danger:hover { background: var(--danger-soft); color: var(--danger); }
+.block { display: flex; width: 100%; margin: 0 0 .75rem; }
+.big { min-height: 54px; }
+.button-row { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1rem; }
+.button-row > * { flex: 1; }
+.button-row .button, .button-row button { margin: 0; }
+button.link { min-height: 0; padding: .4rem 0; margin: 0; background: none; border: 0; font-weight: 500; color: var(--ink); }
+button.link:hover { background: none; color: var(--pink-ink); }
+.actions .button, .actions button { min-height: 40px; padding: .3rem 1rem; font-size: .9rem; white-space: nowrap; }
+.btn-icon { width: 20px; height: 20px; flex: none; }
+
+/* "More" menu: a button that opens a short list of less used actions (a <details>, so it
+   works without JavaScript). The list opens below the button, on top of the page. */
+.more-menu { position: relative; display: inline-block; }
+.more-menu > summary { list-style: none; }
+.more-menu > summary::-webkit-details-marker { display: none; }
+.more-menu[open] > summary { background: var(--card); }
+.more-menu .menu {
+  position: absolute; z-index: 20; top: calc(100% + .35rem); left: 0; min-width: 240px;
+  margin: 0; padding: .4rem; list-style: none;
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-sm);
+  box-shadow: 0 8px 24px rgba(31, 31, 35, .12);
+}
+.more-menu .menu a {
+  display: block; padding: .65rem .8rem; border-radius: 8px;
+  color: var(--ink); font-weight: 500; text-decoration: none; white-space: nowrap;
+}
+.more-menu .menu a:hover, .more-menu .menu a:focus-visible { background: var(--pink-soft); color: var(--pink-ink); }
+
+/* ---------- messages ---------- */
+.notice { padding: .75rem 1rem; border-radius: var(--radius-sm); background: var(--pink-soft); color: var(--pink-ink); font-weight: 500; }
+.notice.error { background: var(--danger-soft); color: var(--danger); }
+.field-error { display: block; margin-top: .3rem; font-weight: 400; font-size: .85rem; color: var(--danger); }
+.tip { padding: 1.25rem; margin-bottom: 1.5rem; border-radius: var(--radius); background: var(--card); font-size: .9rem; }
+.chip { display: inline-block; white-space: nowrap; padding: .15rem .6rem; border-radius: 999px; background: var(--pink-soft); color: var(--pink-ink); font-size: .8rem; font-weight: 600; }
+
+/* ---------- my pets: colourful tiles with the cartoon peeking out of the corner ---------- */
+.pet-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 1rem; margin: 0 0 1.5rem; padding: 0; list-style: none; }
+.pet-tile {
+  position: relative; overflow: hidden; min-height: 190px; padding: 1.1rem 1.1rem 1rem;
+  display: flex; flex-direction: column; gap: .15rem;
+  border-radius: var(--radius); background: var(--pink); color: var(--ink);
+}
+.pet-tile:nth-child(4n+2), .pet-tile:nth-child(4n+3) { background: var(--plum); color: #ffffff; }
+.pet-tile:nth-child(4n+2) .code, .pet-tile:nth-child(4n+3) .code { color: var(--plum-text); }
+.pet-tile strong { font-size: 1.15rem; font-weight: 600; overflow-wrap: anywhere; }
+.pet-tile .code { font-size: .8rem; color: var(--ink-soft); }
+.pet-tile .tile-links { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: flex-start; gap: .3rem; margin-top: auto; }
+.pet-tile .tile-links a { display: inline-flex; align-items: center; gap: .35rem; padding: .25rem .8rem .25rem .65rem; border-radius: 999px; background: var(--surface); color: var(--ink); font-size: .85rem; font-weight: 600; text-decoration: none; }
+.pet-tile .tile-links a:hover { background: var(--pink-soft); color: var(--pink-ink); }
+.pet-tile .tile-links .btn-icon { width: 16px; height: 16px; }
+/* The whole tile opens the pet: the name's link is stretched over the tile */
+.pet-tile .tile-open { color: inherit; text-decoration: none; }
+.pet-tile .tile-open::after { content: ""; position: absolute; inset: 0; z-index: 1; border-radius: inherit; }
+.pet-tile .tile-open:focus-visible { outline: none; }
+.pet-tile .tile-open:focus-visible::after { outline: 3px solid var(--rose); outline-offset: 2px; }
+.pet-tile:hover { filter: brightness(1.03); }
+.pet-tile img { position: absolute; right: -12px; bottom: -10px; width: 96px; height: auto; }
+/* The pet's own photo, when there is one, sits in the corner as a small rounded square */
+.pet-tile img.tile-photo { right: .75rem; bottom: .75rem; width: 72px; height: 72px; object-fit: cover; border: 3px solid var(--surface); border-radius: 14px; }
+
+/* ---------- tables (admin) ---------- */
+.table-scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: .95rem; }
+th { text-align: left; font-size: .75rem; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+th, td { padding: .6rem .5rem; border-bottom: 1px solid var(--line); vertical-align: middle; }
+.actions { white-space: nowrap; text-align: right; }
+/* Fixed 48px square. max-width: none stops the global img rule from letting a narrow
+   table column squeeze it (it was 18px wide on phones). */
+.qr-small { width: 48px; height: 48px; max-width: none; aspect-ratio: 1; object-fit: contain; display: block; border-radius: 6px; }
+
+/* ---------- print sheet ---------- */
+.qr-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 1rem; padding: 1rem; }
+.qr-label { margin: 0; text-align: center; background: #fff; padding: .5rem; border: 1px dashed #ccc; }
+.qr-label img { width: 100%; }
+.qr-label figcaption { font-family: ui-monospace, Menlo, monospace; font-size: 1rem; letter-spacing: .1em; }
+@media print {
+  .no-print { display: none !important; }
+  body { background: #fff; }
+}
+
+/* ---------- photo on the edit page: picture, then the file box, then the buttons ---------- */
+.photo-row { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.25rem; }
+.photo-row p { flex: 1; margin: 0; }
+.photo-row .pet-picture { width: 112px; flex: none; border-radius: var(--radius-sm); }
+.photo-buttons { display: flex; gap: .5rem; }
+.photo-buttons button { flex: 1; margin: 0; }
+
+/* Start page and log in: content in the middle of the screen, nudged a little upwards
+   (more space below than above). 58px is the top bar. */
+.centered {
+  min-height: calc(100vh - 58px); min-height: calc(100svh - 58px);
+  display: flex; flex-direction: column; justify-content: center;
+  padding-top: 2rem; padding-bottom: 14vh;
+}
+@media (min-width: 640px) {
+  .card.simple.centered { margin-top: 0; margin-bottom: 0; }
+}
+/* The "+" tile at the end of My pets */
+.add-tile {
+  display: flex; align-items: center; justify-content: center; height: 100%; min-height: 190px;
+  color: var(--muted); text-decoration: none; background: var(--surface);
+  border: 1.5px dashed var(--line-strong); border-radius: var(--radius);
+}
+.add-tile:hover { color: var(--pink-ink); background: var(--pink-soft); border-color: var(--pink-ink); }
+.add-tile .plus { font-size: 2.75rem; font-weight: 300; line-height: 1; }
+
+/* ---------- profile ---------- */
+.details { margin: 0; }
+.details dt { font-size: .85rem; color: var(--muted); }
+.details dd { margin: 0 0 .75rem; font-weight: 500; overflow-wrap: anywhere; }
+
+/* ---------- bottom bar with icons (logged in, phones) ---------- */
+.tabbar {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 20;
+  display: flex; justify-content: space-around;
+  padding: .4rem .5rem calc(.4rem + env(safe-area-inset-bottom));
+  background: rgba(255, 255, 255, .85); -webkit-backdrop-filter: saturate(180%) blur(16px); backdrop-filter: saturate(180%) blur(16px);
+  border-top: 1px solid var(--line);
+}
+.tabbar a {
+  flex: 1; max-width: 120px; display: flex; flex-direction: column; align-items: center; gap: .1rem;
+  padding: .35rem .25rem; border-radius: var(--radius-sm);
+  font-size: .75rem; font-weight: 500; color: var(--muted); text-decoration: none;
+}
+.tabbar svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.tabbar a[aria-current="page"] { color: var(--pink-ink); font-weight: 600; }
+.tabbar a[aria-current="page"] svg { fill: var(--pink-soft); }
+.tabbar a:hover { color: var(--ink); }
+body:has(.tabbar) { padding-bottom: 4.5rem; }
+.top-only { display: none; }
+.nav .nav-link[aria-current="page"] { color: var(--pink-ink); text-decoration: underline; text-decoration-color: var(--rose); }
+/* SV | EN language switch in the top bar (on phones too). The current language is bold. */
+.lang-switch { display: inline-flex; align-items: center; gap: .35rem; font-size: .85rem; color: var(--muted); }
+.nav .lang-switch a { color: var(--muted); font-weight: 500; padding: .25rem .1rem; }
+.nav .lang-switch a[aria-current="true"] { color: var(--pink-ink); font-weight: 700; }
+.nav .lang-switch a:hover { color: var(--ink); }
+@media (min-width: 640px) {
+  .tabbar { display: none; }
+  body:has(.tabbar) { padding-bottom: 0; }
+  .top-only { display: inline; }
+}
+
+/* ---------- background picker on the edit page ---------- */
+fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
+legend { padding: 0; margin-bottom: .75rem; }
+legend h2 { margin: 0; }
+.swatches { display: grid; grid-template-columns: repeat(4, 1fr); gap: .6rem; }
+.swatch { position: relative; margin: 0; text-align: center; font-size: .8rem; font-weight: 500; cursor: pointer; }
+.swatch input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; }
+.swatch .pet-picture { margin-bottom: .35rem; border-radius: var(--radius-sm); border: 2px solid transparent; }
+.swatch input:checked + .pet-picture { border-color: var(--ink); box-shadow: 0 0 0 2px var(--surface) inset; }
+.swatch input:focus-visible + .pet-picture { outline: 3px solid var(--ink); outline-offset: 2px; }
+
+/* The temporary password shown once after an admin reset */
+.temporary-password {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 1.5rem;
+    letter-spacing: .08em;
+    text-align: center;
+    padding: .75rem 1rem;
+    border-radius: 12px;
+    background: #f6f6f8;
+    user-select: all;
+}
+
+/* User list on phones: email and role on one line, the buttons (Reset password, Remove)
+   on their own line below, so no button text wraps onto two lines */
+@media (max-width: 639px) {
+  table.users thead { display: none; }
+  /* One user per block: email, then role + Save on one line, then the actions */
+  table.users tr { display: grid; grid-template-columns: 1fr; padding: .5rem 0; border-bottom: 1px solid var(--line); }
+  table.users td { border-bottom: 0; padding-top: .35rem; padding-bottom: .35rem; overflow-wrap: anywhere; font-weight: 500; }
+  table.users td + td { font-weight: 400; }
+  table.users td form.inline { display: flex; gap: .5rem; align-items: center; }
+  table.users td.actions { text-align: left; }
+  table.users td.actions.none { display: none; }
+}
+
+/* ---------- choosing the pet's photo: a real button that opens the phone's picker ---------- */
+.photo-card .notice { margin-bottom: 1rem; }
+.photo-upload .hint { margin: 0 0 1rem; }
+.photo-buttons { flex-wrap: wrap; }
+.photo-buttons > * { flex: 1; }
+.file-button { margin: 0; font-size: 1rem; }
+.file-button:focus-within { outline: 3px solid var(--ink); outline-offset: 2px; }
+.photo-buttons .busy { opacity: .55; pointer-events: none; }
+/* While the chosen photo is being saved: it is shown faded with a spinner on top */
+.photo-row .pet-picture { position: relative; }
+.photo-spinner { display: none; }
+.pet-picture.uploading .pet-photo { opacity: .55; }
+.pet-picture.uploading .photo-spinner {
+  display: block; position: absolute; top: 50%; left: 50%; width: 32px; height: 32px; margin: -16px 0 0 -16px;
+  border: 3px solid rgba(255, 255, 255, .7); border-top-color: var(--ink); border-radius: 50%;
+  animation: photo-spin .8s linear infinite;
+}
+@keyframes photo-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .pet-picture.uploading .photo-spinner { animation-duration: 2.4s; } }
+
+/* ---------- Add a pet: scan the tag with the camera (js/scan-tag.js) ---------- */
+.scan-icon { width: 22px; height: 22px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.scan-panel { margin: 0 0 .75rem; }
+.scan-view { position: relative; overflow: hidden; aspect-ratio: 1; border-radius: var(--radius-lg); background: var(--ink); }
+.scan-view video { display: block; width: 100%; height: 100%; object-fit: cover; }
+/* a square in the middle to aim with */
+.scan-frame {
+  position: absolute; inset: 18%; border: 3px solid #ffffff; border-radius: var(--radius);
+  box-shadow: 0 0 0 999px rgba(31, 31, 35, .35);
+}
+.scan-status { min-height: 1.5em; margin: .75rem 0; text-align: center; color: var(--ink-soft); font-weight: 500; }
+.scan-error { margin: 0 0 1rem; font-size: .9rem; }
+.or-line { display: flex; align-items: center; gap: .75rem; margin: 1rem 0; color: var(--muted); font-size: .9rem; }
+.or-line::before, .or-line::after { content: ""; flex: 1; height: 1px; background: var(--line); }
